@@ -5,6 +5,7 @@ namespace KanboardTests\units\Core\Filter;
 use KanboardTests\units\Base;
 use Kanboard\Core\Filter\LexerBuilder;
 use Kanboard\Filter\TaskAssigneeFilter;
+use Kanboard\Filter\TaskDueDateFilter;
 use Kanboard\Filter\TaskTitleFilter;
 use Kanboard\Model\ProjectModel;
 use Kanboard\Model\TaskCreationModel;
@@ -149,6 +150,29 @@ class LexerBuilderTest extends Base
         $this->assertCount(2, $tasks);
         $this->assertEquals('Test 1', $tasks[0]['title']);
         $this->assertEquals('Test 2', $tasks[1]['title']);
+    }
+
+    public function testWithOrCriteriaAndDates()
+    {
+        $taskFinder = new TaskFinderModel($this->container);
+        $taskCreation = new TaskCreationModel($this->container);
+        $projectModel = new ProjectModel($this->container);
+
+        $this->assertEquals(1, $projectModel->create(array('name' => 'Test')));
+        $this->assertEquals(1, $taskCreation->create(array('title' => 'Test 1', 'project_id' => 1, 'date_due' => '2026-01-05')));
+        $this->assertEquals(2, $taskCreation->create(array('title' => 'Test 2', 'project_id' => 1, 'date_due' => '2026-01-07')));
+        $this->assertEquals(3, $taskCreation->create(array('title' => 'Test 3', 'project_id' => 1, 'date_due' => '2026-01-10')));
+        $this->assertEquals(4, $taskCreation->create(array('title' => 'Test 4', 'project_id' => 1, 'date_due' => '')));
+
+        $builder = new LexerBuilder();
+        $builder->withFilter(TaskDueDateFilter::getInstance()->setDateParser($this->container['dateParser']));
+        $builder->withQuery($taskFinder->getExtendedQuery());
+
+        $clone = clone $builder;
+        $this->assertEquals(array('Test 1', 'Test 3'), array_column($clone->build('due:2026-01-05 due:2026-01-10')->toArray(), 'title'));
+
+        $clone = clone $builder;
+        $this->assertEquals(array('Test 1', 'Test 4'), array_column($clone->build('due:2026-01-05 due:none')->toArray(), 'title'));
     }
 
     public function testWithMultipleExpressionsWithQuotes()

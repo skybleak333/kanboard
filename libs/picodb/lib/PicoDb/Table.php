@@ -17,6 +17,8 @@ use PicoDb\Builder\UpdateBuilder;
  * @method   $this   addCondition($sql)
  * @method   $this   beginOr()
  * @method   $this   closeOr()
+ * @method   $this   beginAnd()
+ * @method   $this   closeAnd()
  * @method   $this   eq($column, $value)
  * @method   $this   neq($column, $value)
  * @method   $this   in($column, array $values)

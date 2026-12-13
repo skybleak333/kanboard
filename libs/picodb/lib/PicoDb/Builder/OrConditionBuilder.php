@@ -31,6 +31,17 @@ class OrConditionBuilder
     }
 
     /**
+     * Returns true if there is some conditions
+     *
+     * @access public
+     * @return boolean
+     */
+    public function hasCondition()
+    {
+        return ! empty($this->conditions);
+    }
+
+    /**
      * Build SQL
      *
      * @access public

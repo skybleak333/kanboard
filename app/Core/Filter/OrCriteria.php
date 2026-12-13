@@ -57,7 +57,9 @@ class OrCriteria implements CriteriaInterface
         $this->query->beginOr();
 
         foreach ($this->filters as $filter) {
+            $this->query->beginAnd();
             $filter->withQuery($this->query)->apply();
+            $this->query->closeAnd();
         }
 
         $this->query->closeOr();

@@ -131,14 +131,33 @@ class ConditionBuilder
      */
     public function closeOr()
     {
-        $condition = $this->orConditions[$this->orConditionOffset]->build();
+        $builder = $this->orConditions[$this->orConditionOffset];
         $this->orConditionOffset--;
 
-        if ($this->orConditionOffset > 0) {
-            $this->orConditions[$this->orConditionOffset]->withCondition($condition);
-        } else {
-            $this->conditions[] = $condition;
+        if ($builder->hasCondition()) {
+            $this->addCondition($builder->build());
         }
+    }
+
+    /**
+     * Start AND condition, to group several conditions inside an OR condition
+     *
+     * @access public
+     */
+    public function beginAnd()
+    {
+        $this->orConditionOffset++;
+        $this->orConditions[$this->orConditionOffset] = new AndConditionBuilder();
+    }
+
+    /**
+     * Close AND condition
+     *
+     * @access public
+     */
+    public function closeAnd()
+    {
+        $this->closeOr();
     }
 
     /**
