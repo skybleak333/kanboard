@@ -33,7 +33,10 @@ class TaskDueDateFilter extends BaseDateFilter implements FilterInterface
     public function apply()
     {
         if ($this->value == "none") {
+            $this->query->beginOr();
             $this->query->eq(TaskModel::TABLE.'.date_due', 0);
+            $this->query->isNull(TaskModel::TABLE.'.date_due');
+            $this->query->closeOr();
         } else {
             $this->query->neq(TaskModel::TABLE.'.date_due', 0);
             $this->query->notNull(TaskModel::TABLE.'.date_due');
