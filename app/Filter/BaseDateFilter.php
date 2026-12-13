@@ -69,6 +69,8 @@ abstract class BaseDateFilter extends BaseFilter
         $timestamp = $this->dateParser->getTimestampFromIsoFormat($this->value);
 
         if ($method !== '') {
+            // Dates that are not set can be stored as 0
+            $this->query->neq($field, 0);
             $this->query->$method($field, $this->getTimestampFromOperator($method, $timestamp));
         } else {
             $this->query->gte($field, $timestamp);
