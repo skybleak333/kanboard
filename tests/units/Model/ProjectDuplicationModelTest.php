@@ -41,6 +41,9 @@ class ProjectDuplicationModelTest extends Base
 
         $this->assertEquals(50, strlen($projectDuplicationModel->getClonedProjectName(str_repeat('a', 60))));
         $this->assertEquals(str_repeat('a', 42).' (Clone)', $projectDuplicationModel->getClonedProjectName(str_repeat('a', 60)));
+
+        $this->assertEquals('Разработка мобильного приложения (Clone)', $projectDuplicationModel->getClonedProjectName('Разработка мобильного приложения'));
+        $this->assertEquals('a'.str_repeat('é', 41).' (Clone)', $projectDuplicationModel->getClonedProjectName('a'.str_repeat('é', 50)));
     }
 
     public function testClonePublicProject()

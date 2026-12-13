@@ -69,8 +69,8 @@ class ProjectDuplicationModel extends Base
     {
         $suffix = ' ('.t('Clone').')';
 
-        if (strlen($name.$suffix) > $max_length) {
-            $name = substr($name, 0, $max_length - strlen($suffix));
+        if (mb_strlen($name.$suffix, 'UTF-8') > $max_length) {
+            $name = mb_substr($name, 0, $max_length - mb_strlen($suffix, 'UTF-8'), 'UTF-8');
         }
 
         return $name.$suffix;
